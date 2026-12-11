@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Christmas Note for Glory 🎄🐾</title>
+    <!-- Tailwind CSS for responsive layout & clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cute, friendly typography: Quicksand & Caveat for handwritten touches -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti for joyful celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Custom Theme Tokens & Cute Animations */
+        :root {
+            --bg-cream: #FFFDF9;
+            --festive-red: #D94E4E;
+            --festive-red-dark: #B83B3B;
+            --sage-green: #4A7C59;
+            --sage-green-light: #EAF3EC;
+            --warm-gold: #E6B85C;
+            --text-dark: #3D3535;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(#E6B85C22 1px, transparent 1px), radial-gradient(#D94E4E15 1px, #FFFDF9 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .handwritten {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Snowfall Canvas */
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Subtle Floating Animation for Cute Cats */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: gentleFloat 3.5s ease-in-out infinite;
+        }
+
+        /* Tail Wag Animation */
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(10deg); }
+        }
+        .cat-tail {
+            transform-origin: bottom center;
+            animation: tailWag 2.2s ease-in-out infinite;
+        }
+
+        /* Heartbeat Pulse for Yes Button */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .btn-yes-pulse {
+            animation: softPulse 2s infinite ease-in-out;
+        }
+
+        /* Shake animation for invalid login */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* Fade & Scale In Transition */
+        .view-transition {
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Custom Date Option Pill Selection */
+        .date-option.selected {
+            background-color: #4A7C59;
+            color: white;
+            border-color: #4A7C59;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(74, 124, 89, 0.22);
+        }
+
+        /* ========================================== */
+        /* ANIME EFFECTS & GOLDEN HOUR ANIMATIONS     */
+        /* ========================================== */
+        @keyframes animeGlowAura {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(230, 184, 92, 0.45), 0 0 36px rgba(217, 78, 78, 0.2);
+                transform: translateY(0px) rotate(-1.5deg);
+            }
+            50% {
+                box-shadow: 0 0 28px rgba(230, 184, 92, 0.85), 0 0 52px rgba(217, 78, 78, 0.35);
+                transform: translateY(-6px) rotate(1deg);
+            }
+        }
+        .anime-photo-frame {
+            animation: animeGlowAura 4s ease-in-out infinite;
+        }
+
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(25deg); }
+        }
+        .anime-sparkle {
+            animation: twinkleStar 2.6s ease-in-out infinite;
+            display: inline-block;
+        }
+        .anime-sparkle-delay-1 { animation-delay: 0.7s; }
+        .anime-sparkle-delay-2 { animation-delay: 1.4s; }
+        .anime-sparkle-delay-3 { animation-delay: 2.1s; }
+
+        @keyframes fadeInUpStagger {
+            0% { opacity: 0; transform: translateY(16px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        .stagger-1 { animation: fadeInUpStagger 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .stagger-2 { animation: fadeInUpStagger 0.7s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .stagger-3 { animation: fadeInUpStagger 0.7s 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        .stagger-4 { animation: fadeInUpStagger 0.7s 0.54s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+        @keyframes floatBokeh {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(12px, -18px) scale(1.08); }
+            66% { transform: translate(-10px, -8px) scale(0.95); }
+        }
+        .anime-bokeh {
+            position: fixed;
+            border-radius: 9999px;
+            pointer-events: none;
+            filter: blur(18px);
+            z-index: 5;
+            animation: floatBokeh 9s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 relative selection:bg-[#D94E4E]/20">
+
+    <!-- Anime Golden-Hour Floating Bokeh Orbs -->
+    <div class="anime-bokeh w-44 h-44 bg-[#E6B85C]/25 top-10 left-6"></div>
+    <div class="anime-bokeh w-56 h-56 bg-[#F4A8A8]/20 bottom-12 right-6" style="animation-delay: 3s;"></div>
+    <div class="anime-bokeh w-36 h-36 bg-[#4A7C59]/15 top-1/2 right-12" style="animation-delay: 5s;"></div>
+
+    <!-- Gentle Falling Snow & Anime Light Petals Canvas -->
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Main Container -->
+    <main class="w-full max-w-md z-20 relative">
+
+        <!-- ========================================== -->
+        <!-- VIEW 1: COZY CHRISTMAS LOGIN SCREEN        -->
+        <!-- ========================================== -->
+        <section id="login-view" class="view-transition pt-12">
+            <!-- Peeking Santa Cat SVG sitting on top of the card -->
+            <div class="flex justify-center -mb-5 relative z-30 animate-float">
+                <svg width="130" height="95" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Cute peeking cat in a Santa hat">
+                    <!-- Left Ear -->
+                    <path d="M36 52L28 24L54 38Z" fill="#F6E6D6" stroke="#5A4A42" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M38 47L33 30L49 39Z" fill="#F4A8A8"/>
+                    <!-- Right Ear -->
+                    <path d="M104 52L112 24L86 38Z" fill="#F6E6D6" stroke="#5A4A42" stroke-width="3" stroke-linejoin="round"/>
+                    <path d="M102 47L107 30L91 39Z" fill="#F4A8A8"/>
+                    <!-- Cat Head -->
+                    <path d="M30 72C30 48 48 34 70 34C92 34 110 48 110 72C110 85 95 92 70 92C45 92 30 85 30 72Z" fill="#FFF7EE" stroke="#5A4A42" stroke-width="3"/>
+                    <!-- Cute Little Santa Hat -->
+                    <path d="M48 36C52 14 78 8 96 18C88 22 86 28 88 36H48Z" fill="#D94E4E" stroke="#5A4A42" stroke-width="2.5" stroke-linejoin="round"/>
+                    <rect x="45" y="32" width="46" height="9" rx="4.5" fill="#FFFFFF" stroke="#5A4A42" stroke-width="2.5"/>
+                    <circle cx="98" cy="19" r="6" fill="#FFFFFF" stroke="#5A4A42" stroke-width="2.5"/>
+                    <!-- Cute Eyes -->
+                    <circle cx="53" cy="61" r="4.5" fill="#3D3535"/>
+                    <circle cx="51.5" cy="59.5" r="1.5" fill="#FFFFFF"/>
+                    <circle cx="87" cy="61" r="4.5" fill="#3D3535"/>
+                    <circle cx="85.5" cy="59.5" r="1.5" fill="#FFFFFF"/>
+                    <!-- Rosy Cheeks -->
+                    <ellipse cx="43" cy="68" rx="5.5" ry="3" fill="#F4A8A8" opacity="0.7"/>
+                    <ellipse cx="97" cy="68" rx="5.5" ry="3" fill="#F4A8A8" opacity="0.7"/>
+                    <!-- Nose & Mouth -->
+                    <path d="M67 65.5C67 64 73 64 73 65.5C73 67 70 69 70 69C70 69 67 67 67 65.5Z" fill="#E88B8B"/>
+                    <path d="M64 72C66 74.5 69 73 70 70.5C71 73 74 74.5 76 72" stroke="#5A4A42" stroke-width="2.3" stroke-linecap="round"/>
+                    <!-- Whiskers -->
+                    <line x1="20" y1="62" x2="34" y2="64" stroke="#5A4A42" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="22" y1="70" x2="34" y2="69" stroke="#5A4A42" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="120" y1="62" x2="106" y2="64" stroke="#5A4A42" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="118" y1="70" x2="106" y2="69" stroke="#5A4A42" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Paws resting on card edge -->
+                    <ellipse cx="47" cy="91" rx="10" ry="7" fill="#FFF7EE" stroke="#5A4A42" stroke-width="2.8"/>
+                    <ellipse cx="93" cy="91" rx="10" ry="7" fill="#FFF7EE" stroke="#5A4A42" stroke-width="2.8"/>
+                </svg>
+            </div>
+
+            <!-- Login Card -->
+            <div id="login-card" class="bg-white/95 backdrop-blur-sm rounded-3xl p-7 sm:p-8 shadow-[0_12px_35px_rgba(90,74,66,0.08)] border-2 border-[#E6B85C]/40">
+                <div class="text-center mb-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#EAF3EC] text-[#4A7C59] text-xs font-bold tracking-wide uppercase mb-2">
+                        🎄 North Pole Delivery
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-[#3D3535]">A Secret Note for You</h1>
+                    <p class="text-sm text-[#7A6F6F] mt-1">Unlock your little Christmas surprise inside ✨</p>
+                </div>
+
+                <form id="login-form" class="space-y-4" novalidate>
+                    <div>
+                        <label for="username" class="block text-xs font-bold uppercase tracking-wider text-[#5A4A42] mb-1.5 ml-1">
+                            Who is this for? 🐾
+                        </label>
+                        <input
+                            type="text"
+                            id="username"
+                            placeholder="Enter your name..."
+                            autocomplete="off"
+                            class="w-full px-4 py-3 rounded-2xl bg-[#FFFDF9] border-2 border-[#E6DCD3] focus:border-[#4A7C59] focus:outline-none text-[#3D3535] font-medium transition-colors"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="password" class="block text-xs font-bold uppercase tracking-wider text-[#5A4A42] mb-1.5 ml-1">
+                            Magic Word ❄️
+                        </label>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter the secret word..."
+                            class="w-full px-4 py-3 rounded-2xl bg-[#FFFDF9] border-2 border-[#E6DCD3] focus:border-[#4A7C59] focus:outline-none text-[#3D3535] font-medium transition-colors"
+                        >
+                    </div>
+
+                    <!-- Error feedback message -->
+                    <p id="login-error" class="hidden text-center text-xs font-semibold text-[#D94E4E] bg-[#D94E4E]/10 py-2 px-3 rounded-xl">
+                        Meow! Not quite, Sona 🐱 Think of the 3 words my heart always says to you!
+                    </p>
+
+                    <button
+                        type="submit"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-[#D94E4E] hover:bg-[#B83B3B] active:scale-[0.99] text-white font-bold text-base shadow-[0_6px_18px_rgba(217,78,78,0.28)] transition-all cursor-pointer flex items-center justify-center gap-2"
+                    >
+                        <span>Unlock My Heart</span>
+                        <span>💌✨</span>
+                    </button>
+                </form>
+
+                <!-- Mystery Riddle Hint (No autofill or answer revealed!) -->
+                <div class="mt-6 pt-4 border-t border-dashed border-[#E6DCD3] text-center space-y-1">
+                    <p class="text-xs font-bold text-[#4A7C59] flex items-center justify-center gap-1.5">
+                        <span class="anime-sparkle text-[#E6B85C]">✦</span>
+                        <span>Hint: What are the three magical words?</span>
+                        <span class="anime-sparkle anime-sparkle-delay-1 text-[#E6B85C]">✦</span>
+                    </p>
+                    <p class="text-[11px] text-[#8C7F7F] italic">
+                        (Type your name &amp; guess the magic words to open, Baby 🐾)
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- VIEW 2: CHRIST-CENTERED LOVE LETTER & DATE -->
+        <!-- ========================================== -->
+        <section id="invite-view" class="hidden opacity-0 scale-95 view-transition my-4">
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-[0_15px_45px_rgba(90,74,66,0.13)] border-2 border-[#E6B85C]/60 relative overflow-hidden">
+
+                <!-- Top Christ-Centered Christmas Banner -->
+                <div class="flex justify-between items-center text-base mb-3 select-none stagger-1">
+                    <span class="anime-sparkle text-[#E6B85C] font-bold">✦ ✝️</span>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-[#4A7C59] bg-[#EAF3EC] px-3.5 py-1 rounded-full border border-[#4A7C59]/20">
+                        Christ’s Love &amp; Grace • Christmas
+                    </span>
+                    <span class="anime-sparkle anime-sparkle-delay-2 text-[#E6B85C] font-bold">🐾 ✦</span>
+                </div>
+
+                <!-- Glory's Golden-Hour Photo inside an Anime Starlight Frame -->
+                <div class="relative flex justify-center my-4 stagger-1">
+                    <!-- Floating Anime Sparkles around her photo -->
+                    <span class="anime-sparkle text-[#E6B85C] text-xl absolute -top-2 left-8 sm:left-14 select-none z-30">✦</span>
+                    <span class="anime-sparkle anime-sparkle-delay-1 text-[#D94E4E] text-base absolute top-6 right-7 sm:right-12 select-none z-30">✦</span>
+                    <span class="anime-sparkle anime-sparkle-delay-2 text-[#E6B85C] text-lg absolute -bottom-2 right-10 sm:right-16 select-none z-30">✦</span>
+
+                    <div class="anime-photo-frame relative bg-gradient-to-b from-[#FFFDF9] to-[#FDF3E7] p-2.5 pb-7 rounded-2xl border-2 border-[#E6B85C] w-52 sm:w-56">
+                        <!-- Cute Mini Santa Cat Ear Badge on top-left corner of frame -->
+                        <div class="absolute -top-4 -left-4 z-30 bg-white rounded-full p-1.5 shadow-md border border-[#E6B85C]/60" title="For my cute Sona">
+                            <span class="text-lg leading-none block">🐱🎅</span>
+                        </div>
+
+                        <!-- Discreet Photo Picker Button on top-right corner (for standalone HTML viewing) -->
+                        <label for="sona-photo-upload" title="Choose Glory's photo if not loaded" class="absolute -top-3 -right-3 z-30 bg-white/95 hover:bg-[#FFF8F0] text-[#5A4A42] rounded-full p-1.5 shadow-md border border-[#E6B85C]/70 cursor-pointer transition-transform hover:scale-110 active:scale-95 flex items-center justify-center">
+                            <span class="text-xs leading-none">📷</span>
+                            <input type="file" id="sona-photo-upload" accept="image/*" class="hidden">
+                        </label>
+
+                        <!-- Attached Photo of Glory (tries both uploaded filenames + clean fallback) -->
+                        <div class="overflow-hidden rounded-xl aspect-[3/4] bg-[#F7DEC4] relative">
+                            <img
+                                id="sona-photo-img"
+                                src="WhatsApp%20Image%202026-12-11%20at%2022.40.02_2.jpeg"
+                                alt="My beautiful Sona in golden hour sunlight"
+                                onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='WhatsApp%20Image%202026-12-11%20at%2022.40.02.jpeg';}else{this.onerror=null;this.src='https://placehold.co/400x530/F7DEC4/5A4A42?text=Tap+%F0%9F%93%B7+to+Add+Sona%27s+Photo';}"
+                                class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                            >
+                            <!-- Soft anime golden sunlight sheen overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-[#E6B85C]/10 to-white/20 pointer-events-none"></div>
+                        </div>
+
+                        <!-- Handwritten Polaroid Caption -->
+                        <p class="handwritten text-center text-xl font-bold text-[#5A4A42] mt-1.5 -mb-4 tracking-wide">
+                            My Golden Hour Blessing, Sona ✨
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Heartfelt Flirty & Christ-Centered Love Letter -->
+                <div class="text-center space-y-3.5 mt-5">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-[#3D3535] stagger-2">
+                        To My Baby, <span class="text-[#D94E4E]">Sona</span> 💖
+                    </h1>
+
+                    <div class="bg-gradient-to-b from-[#FFFDF9] to-[#FFF8F0] rounded-2xl p-4 sm:p-5 border border-[#E6DCD3] text-left space-y-3 shadow-inner stagger-3">
+                        <p class="text-sm sm:text-[15px] leading-relaxed text-[#4A4242]">
+                            Look at you glowing in that golden sunlight, Baby… honestly, even the sunset gets jealous of how breathtaking your smile is. Every time I look at you, my heart skips a beat all over again. ✨
+                        </p>
+                        <p class="text-sm sm:text-[15px] leading-relaxed text-[#4A4242]">
+                            As we celebrate the birth of <span class="font-bold text-[#4A7C59]">Christ</span> this Christmas season—the purest gift of love God ever gave the world—I can’t help thanking Him for His sweetest blessing in my life: <span class="font-bold text-[#D94E4E]">you, Glory</span>. Having you by my side reminds me daily of God’s grace, warmth, and goodness. ✝️🤍
+                        </p>
+                        <p class="text-sm sm:text-[15px] leading-relaxed text-[#4A4242] font-medium">
+                            You’re my favorite prayer answered, my cutest little cat-lover, and the only person I want to make memories with this season, Sona. 🐾❤️
+                        </p>
+                    </div>
+
+                    <!-- The Big Date Question -->
+                    <div id="question-box" class="pt-3 stagger-4">
+                        <p class="handwritten text-3xl sm:text-4xl font-bold text-[#4A7C59] mb-3 leading-tight">
+                            So tell me, Baby… will you go on a date with me?
+                        </p>
+
+                        <!-- Playful Feedback Toast when trying to click "No" -->
+                        <p id="no-feedback" class="min-h-[24px] text-xs font-bold text-[#D94E4E] mb-3 transition-opacity duration-200 opacity-0">
+                            Nice try, Sona! 🐾
+                        </p>
+
+                        <!-- Interactive Buttons Container -->
+                        <div id="buttons-area" class="flex flex-wrap items-center justify-center gap-4 min-h-[64px] relative">
+                            <button
+                                id="yes-btn"
+                                type="button"
+                                class="btn-yes-pulse px-7 py-3.5 rounded-2xl bg-[#4A7C59] hover:bg-[#3B6648] text-white font-bold text-base sm:text-lg shadow-[0_8px_20px_rgba(74,124,89,0.3)] transition-all cursor-pointer flex items-center gap-2 z-20"
+                            >
+                                <span>Yes, Baby!</span>
+                                <span>🐾❤️</span>
+                            </button>
+
+                            <button
+                                id="no-btn"
+                                type="button"
+                                class="px-6 py-3 rounded-2xl bg-[#F3ECE6] hover:bg-[#EAE0D8] text-[#7A6F6F] font-semibold text-sm sm:text-base border border-[#DED4CC] transition-all duration-200 cursor-pointer select-none z-10"
+                            >
+                                No 😿
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- CELEBRATION REVEAL (Hidden until Yes)      -->
+                    <!-- ========================================== -->
+                    <div id="celebration-box" class="hidden pt-2 space-y-4">
+                        <div class="p-4 sm:p-5 rounded-2xl bg-[#EAF3EC] border-2 border-[#4A7C59]/30 space-y-3">
+                            <div class="text-2xl">🎉🐱💖✝️</div>
+                            <h2 class="text-xl sm:text-2xl font-bold text-[#4A7C59]">
+                                Yay!! You made me the happiest man, Sona!
+                            </h2>
+                            <p class="text-sm text-[#3D3535]">
+                                Praise God you said yes, Baby! Now pick which date you want us to go on:
+                            </p>
+
+                            <!-- 3 Custom Date Vibe Selector Pills -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1" id="vibe-options">
+                                <button type="button" data-vibe="Picnic Date 🧺☀️🌸" class="date-option selected px-3 py-3 rounded-xl border-2 border-[#4A7C59]/30 bg-white text-xs font-bold text-[#3D3535] transition-all cursor-pointer flex flex-col items-center gap-1">
+                                    <span class="text-lg">🧺</span>
+                                    <span>Picnic Date</span>
+                                </button>
+                                <button type="button" data-vibe="Make Food at Home 🍝👩‍🍳❤️" class="date-option px-3 py-3 rounded-xl border-2 border-[#4A7C59]/30 bg-white text-xs font-bold text-[#3D3535] transition-all cursor-pointer flex flex-col items-center gap-1">
+                                    <span class="text-lg">🍝</span>
+                                    <span>Make Food at Home</span>
+                                </button>
+                                <button type="button" data-vibe="Cafe Date ☕🍰🐾" class="date-option px-3 py-3 rounded-xl border-2 border-[#4A7C59]/30 bg-white text-xs font-bold text-[#3D3535] transition-all cursor-pointer flex flex-col items-center gap-1">
+                                    <span class="text-lg">☕</span>
+                                    <span>Cafe Date</span>
+                                </button>
+                            </div>
+
+                            <!-- Selected Ticket Summary -->
+                            <div class="mt-3 p-3.5 rounded-xl bg-white/95 border border-dashed border-[#4A7C59] text-center space-y-1">
+                                <p class="text-[11px] uppercase tracking-wider font-bold text-[#7A6F6F]">Official Date Pass for Baby (Sona)</p>
+                                <p id="selected-vibe-text" class="text-base font-bold text-[#D94E4E]">
+                                    Picnic Date 🧺☀️🌸
+                                </p>
+                                <p class="text-[11px] text-[#4A7C59] italic">
+                                    “Above all, clothe yourselves with love, which binds us all together in perfect harmony.” — Col. 3:14 ✝️
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-xs font-bold text-[#5A4A42] bg-[#E6B85C]/30 py-2.5 px-4 rounded-xl inline-block">
+                            📸 Screenshot your Date Pass &amp; send it to me, Sona!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /**
+         * 1. GENTLE FALLING SNOW & ANIME GOLDEN LIGHT PETALS ANIMATION
+         */
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function initParticles() {
+            const count = Math.min(65, Math.floor(window.innerWidth / 16));
+            particles = [];
+            for (let i = 0; i < count; i++) {
+                const isSparkle = Math.random() > 0.65;
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: isSparkle ? Math.random() * 2.6 + 1.5 : Math.random() * 3 + 1.5,
+                    speedY: Math.random() * 0.85 + 0.35,
+                    speedX: Math.random() * 0.7 - 0.35,
+                    opacity: Math.random() * 0.55 + 0.35,
+                    isSparkle: isSparkle,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.phase += 0.03;
+                const swayX = Math.sin(p.phase) * 0.4;
+
+                if (p.isSparkle) {
+                    // Warm golden anime light orb
+                    const pulseOpacity = p.opacity * (0.65 + 0.35 * Math.sin(p.phase * 1.5));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius * 1.6, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(230, 184, 92, ${pulseOpacity * 0.45})`;
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius * 0.7, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 250, 235, ${pulseOpacity})`;
+                    ctx.fill();
+                } else {
+                    // Soft snowflake
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(217, 78, 78, ${p.opacity * 0.2})`;
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(p.x - 1, p.y - 1, p.radius * 0.8, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity + 0.3})`;
+                    ctx.fill();
+                }
+
+                p.y += p.speedY;
+                p.x += p.speedX + swayX;
+
+                if (p.y > canvas.height) {
+                    p.y = -5;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x > canvas.width) p.x = 0;
+                if (p.x < 0) p.x = canvas.width;
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        /**
+         * 2. LOGIN FLOW & "I LOVE YOU" CREDENTIAL CHECKING (NO AUTOFILL)
+         * Accepts "Glory" or "Sona" (case-insensitive) and "I LOVE YOU" (case-insensitive).
+         */
+        const loginForm = document.getElementById('login-form');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const loginError = document.getElementById('login-error');
+        const loginCard = document.getElementById('login-card');
+        const loginView = document.getElementById('login-view');
+        const inviteView = document.getElementById('invite-view');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = usernameInput.value.trim().toLowerCase();
+            // Normalize multiple spaces just in case she types extra spaces
+            const pass = passwordInput.value.trim().replace(/\s+/g, ' ').toLowerCase();
+
+            const validUser = user === 'glory' || user === 'sona' || user === 'baby';
+            const validPass = pass === 'i love you';
+
+            if (validUser && validPass) {
+                loginError.classList.add('hidden');
+                // Smooth transition to the Love Letter & Date Invitation
+                loginView.style.opacity = '0';
+                loginView.style.transform = 'scale(0.95)';
+
+                setTimeout(() => {
+                    loginView.classList.add('hidden');
+                    inviteView.classList.remove('hidden');
+                    void inviteView.offsetWidth;
+                    inviteView.classList.remove('opacity-0', 'scale-95');
+                    inviteView.classList.add('opacity-100', 'scale-100');
+                }, 400);
+            } else {
+                loginError.classList.remove('hidden');
+                loginCard.classList.remove('animate-shake');
+                void loginCard.offsetWidth;
+                loginCard.classList.add('animate-shake');
+            }
+        });
+
+        /**
+         * 3. PLAYFUL "NO" BUTTON DODGE & CUTE TEASING MESSAGES
+         */
+        const noBtn = document.getElementById('no-btn');
+        const noFeedback = document.getElementById('no-feedback');
+        const yesBtn = document.getElementById('yes-btn');
+
+        const cuteCatExcuses = [
+            "Nice try, Sona! Even the Santa cat says you have to say yes 🐱🎅",
+            "My paws won't let you click 'No', Baby! 🐾❤️",
+            "Error 404: 'No' does not exist for my Sona ✨",
+            "Oops! That button is way too shy around someone as cute as you 🙈",
+            "Purr-lease Baby? I promise it’ll be the sweetest date! 💖",
+            "Wrong button, Sona! Tap the big green one 👉"
+        ];
+        let dodgeCount = 0;
+
+        function dodgeNoButton(e) {
+            if (e) e.preventDefault();
+
+            noFeedback.textContent = cuteCatExcuses[dodgeCount % cuteCatExcuses.length];
+            noFeedback.classList.remove('opacity-0');
+            dodgeCount++;
+
+            const currentScale = Math.min(1.25, 1 + dodgeCount * 0.04);
+            yesBtn.style.transform = `scale(${currentScale})`;
+
+            const maxOffsetX = 95;
+            const maxOffsetY = 45;
+            const randomX = (Math.random() * 2 - 1) * maxOffsetX;
+            const randomY = (Math.random() * 2 - 1) * maxOffsetY;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        noBtn.addEventListener('mouseover', dodgeNoButton);
+        noBtn.addEventListener('touchstart', dodgeNoButton, { passive: false });
+        noBtn.addEventListener('click', dodgeNoButton);
+
+        /**
+         * 4. JOYFUL "YES" CELEBRATION & 3 DATE OPTIONS PICKER
+         */
+        const questionBox = document.getElementById('question-box');
+        const celebrationBox = document.getElementById('celebration-box');
+        const vibeButtons = document.querySelectorAll('.date-option');
+        const selectedVibeText = document.getElementById('selected-vibe-text');
+
+        function fireChristmasConfetti() {
+            const colors = ['#D94E4E', '#4A7C59', '#E6B85C', '#F4A8A8'];
+
+            confetti({
+                particleCount: 80,
+                spread: 75,
+                origin: { y: 0.65 },
+                colors: colors
+            });
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 50,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 50,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+            }, 250);
+        }
+
+        yesBtn.addEventListener('click', () => {
+            fireChristmasConfetti();
+            questionBox.classList.add('hidden');
+            celebrationBox.classList.remove('hidden');
+        });
+
+        vibeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                vibeButtons.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedVibeText.textContent = btn.getAttribute('data-vibe');
+            });
+        });
+
+        /**
+         * 5. STANDALONE PHOTO LOADER & LOCAL STORAGE PERSISTENCE
+         * Ensures Sona's photo always displays cleanly even when the HTML file is opened standalone.
+         */
+        const sonaPhotoUpload = document.getElementById('sona-photo-upload');
+        const sonaPhotoImg = document.getElementById('sona-photo-img');
+
+        // Restore saved photo if previously selected in this browser
+        try {
+            const savedSonaPhoto = localStorage.getItem('sona_golden_hour_photo');
+            if (savedSonaPhoto) {
+                sonaPhotoImg.src = savedSonaPhoto;
+            }
+        } catch (err) {
+            // Ignore storage access errors in restricted iframes
+        }
+
+        sonaPhotoUpload.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const result = event.target.result;
+                sonaPhotoImg.src = result;
+                try {
+                    localStorage.setItem('sona_golden_hour_photo', result);
+                } catch (err) {
+                    // Ignore quota limits for very large images
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>
