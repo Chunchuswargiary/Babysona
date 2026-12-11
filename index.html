@@ -314,9 +314,9 @@
                         <div class="overflow-hidden rounded-xl aspect-[3/4] bg-[#F7DEC4] relative">
                             <img
                                 id="sona-photo-img"
-                                src="glory-photo.jpeg"
+                                src="glory-photo.jpeg?v=20261211"
                                 alt="My beautiful Sona in golden hour sunlight"
-                                onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='WhatsApp%20Image%202026-12-11%20at%2022.40.02.jpeg';}else{this.onerror=null;this.src='https://placehold.co/400x530/F7DEC4/5A4A42?text=Tap+%F0%9F%93%B7+to+Add+Sona%27s+Photo';}"
+                                onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='https://raw.githubusercontent.com/Chunchuswargiary/Babysona/main/glory-photo.jpeg';}else{this.onerror=null;this.removeAttribute('src');}"
                                 class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
                             >
                             <!-- Soft anime golden sunlight sheen overlay -->
@@ -648,16 +648,6 @@
          */
         const sonaPhotoUpload = document.getElementById('sona-photo-upload');
         const sonaPhotoImg = document.getElementById('sona-photo-img');
-
-        // Restore saved photo if previously selected in this browser
-        try {
-            const savedSonaPhoto = localStorage.getItem('sona_golden_hour_photo');
-            if (savedSonaPhoto) {
-                sonaPhotoImg.src = savedSonaPhoto;
-            }
-        } catch (err) {
-            // Ignore storage access errors in restricted iframes
-        }
 
         sonaPhotoUpload.addEventListener('change', (e) => {
             const file = e.target.files && e.target.files[0];
